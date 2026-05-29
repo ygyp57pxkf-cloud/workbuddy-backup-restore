@@ -1,0 +1,13 @@
+# Local backup outputs
+WorkBuddy_Backup_*/
+_pre_restore_current_*/
+backup-restore.log
+WorkBuddy_路径修复报告_*.csv
+
+# Windows noise
+Thumbs.db
+Desktop.ini
+
+# Editor noise
+.vscode/
+.idea/
