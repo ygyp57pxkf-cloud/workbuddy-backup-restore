@@ -3,11 +3,37 @@ WorkBuddy_Backup_*/
 _pre_restore_current_*/
 backup-restore.log
 WorkBuddy_路径修复报告_*.csv
+manifest.json
+agent-conversation-v1.jsonl
+external_agent_session_imports.json
+*.backup
+*.bak
+*.tmp
 
 # Windows noise
 Thumbs.db
 Desktop.ini
 
+# macOS noise
+.DS_Store
+._*
+
 # Editor noise
 .vscode/
 .idea/
+
+# Local secrets and private runtime data
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.jsonl
+logs/
+data/
+.venv/
+node_modules/

@@ -1,9 +1,45 @@
-# WorkBuddy 备份还原工具使用说明
+# WorkBuddy 备份还原快速说明
 
-1. 双击 `双击运行.cmd`。
-2. 备份：输入 `1`，备份会自动保存到当前用户桌面。
-3. 还原：输入 `2`，手动选择 `WorkBuddy_Backup_日期时间` 备份文件夹。
-4. 修复历史对话报错：输入 `6`，用于处理“该对话的工作目录或文件已经重命名或者删除”等路径缺失问题。
-5. 不确定时先输入 `4` 或 `7` 预览，不会改动文件。
+完整方案请看 `README.zh-CN.md`，英文说明请看 `README.md`。
 
-使用前请先关闭 WorkBuddy。还原时脚本会先备份当前目标目录，便于回退。
+## Windows 快速使用
+
+1. 关闭 WorkBuddy。
+2. 双击 `双击运行.cmd`。
+3. 按菜单输入数字：
+   - `1`：备份到当前用户桌面。
+   - `2`：手动选择备份目录并还原。
+   - `3`：自动还原当前目录或脚本目录里的最新备份。
+   - `4`：预览本次会备份哪些内容。
+   - `5`：手动选择备份目录并预览还原内容。
+   - `6`：修复历史对话缺失的工作目录路径。
+   - `7`：预览路径修复。
+
+PowerShell 直接运行：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\backup_restore.ps1 -Mode Backup
+powershell -ExecutionPolicy Bypass -File .\scripts\backup_restore.ps1 -Mode Restore -BackupPath "C:\path\to\WorkBuddy_Backup_yyyyMMdd-HHmmss" -DryRun
+```
+
+## 跨账号聊天不可见
+
+如果历史已经导入但侧栏看不到，先检查 `sessions.user_id` 是否仍是旧账号 UUID：
+
+```bash
+sqlite3 "$HOME/.workbuddy/workbuddy.db" "SELECT user_id, COUNT(*) FROM sessions GROUP BY user_id;"
+```
+
+确认后用完整 UUID 预览修复：
+
+```bash
+python3 scripts/fix_sessions.py --old-user-id OLD_UUID_FULL --new-user-id NEW_UUID_FULL --db "$HOME/.workbuddy/workbuddy.db" --dry-run
+```
+
+确认数量正确后去掉 `--dry-run`。
+
+## macOS 和跨 Agent
+
+- macOS 备份还原：`scripts/macos_backup_restore.sh`
+- WorkBuddy 导入 Codex/Claude Code：`scripts/agent_chat_bridge.py`
+- 已知坑点：`references/gotchas.md`
